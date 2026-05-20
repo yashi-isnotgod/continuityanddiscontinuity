@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Continuity & Types of Discontinuity</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"/>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<style>
+:root {
+  --bg: #f7f4ee;
+  --ink: #1a1714;
+  --ink2: #3d3830;
+  --ink3: #7a7268;
+  --accent: #c0392b;
+  --accent2: #e67e22;
+  --accent3: #2980b9;
+  --accent4: #27ae60;
+  --accent5: #8e44ad;
+  --rule: #d4cfc6;
+  --card: #ffffff;
+  --card2: #f0ece3;
+  --shadow: rgba(26,23,20,0.08);
+  --mono: 'Space Mono', monospace;
+  --body: 'Space Grotesk', sans-serif;
+  --serif: 'Lora', serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  padding-bottom:80px;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--ink);
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;
+  border-bottom:3px solid var(--accent);
+}
+nav a{
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:14px 18px;
+  white-space:nowrap;
+  transition:.15s;
+  border-right:1px solid rgba(255,255,255,0.07);
+}
+nav a:hover,nav a.active{color:#fff;background:rgba(255,255,255,0.08);}
+
+/* ── HERO ── */
+.hero{
+  background:var(--ink);
+  color:#fff;
+  padding:72px 24px 60px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(255,255,255,.04) 39px,rgba(255,255,255,.04) 40px),
+             repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(255,255,255,.04) 39px,rgba(255,255,255,.04) 40px);
+}
+.hero-kicker{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:16px;position:relative;
+}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(28px,6vw,56px);font-weight:600;
+  line-height:1.15;position:relative;margin-bottom:20px;
+}
+.hero h1 em{color:var(--accent);font-style:italic;}
+.hero-obj{
+  display:inline-block;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:4px;padding:12px 24px;
+  font-size:14px;color:rgba(255,255,255,.75);
+  position:relative;max-width:640px;
+  line-height:1.5;
+}
+.hero-obj strong{color:#fff;}
+.hero-meta{
+  margin-top:24px;font-family:var(--mono);font-size:11px;
+  color:rgba(255,255,255,.35);position:relative;letter-spacing:.05em;
+}
+
+/* ── LAYOUT ── */
+.container{max-width:860px;margin:0 auto;padding:0 24px;}
+.section{padding:64px 0 48px;}
+.section-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;
+}
+.section-title{
+  font-family:var(--serif);font-size:clamp(22px,4vw,34px);font-weight:600;
+  border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:32px;
+}
+p{margin-bottom:14px;color:var(--ink2);}
+p:last-child{margin-bottom:0;}
+
+/* ── DEFINITION BOX ── */
+.def-box{
+  border-left:4px solid var(--accent);
+  background:var(--card);
+  padding:20px 24px;border-radius:0 8px 8px 0;
+  margin:24px 0;
+  box-shadow:0 2px 12px var(--shadow);
+}
+.def-box .def-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:6px;font-weight:700;
+}
+.def-box p{margin:0;font-size:15px;}
+
+/* ── CONDITION LIST ── */
+.condition-list{
+  display:grid;gap:12px;margin:20px 0;
+}
+.condition-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  padding:14px 18px;
+}
+.condition-num{
+  width:28px;height:28px;border-radius:50%;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:12px;font-weight:700;
+  flex-shrink:0;margin-top:1px;
+}
+.condition-text{font-size:15px;color:var(--ink2);}
+
+/* ── DISCONTINUITY CARDS ── */
+.disco-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:16px;margin:24px 0;
+}
+.disco-card{
+  border-radius:10px;padding:20px;border:1px solid var(--rule);
+  background:var(--card);
+  border-top:4px solid;
+  transition:.2s;
+}
+.disco-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow);}
+.disco-card.removable{border-top-color:#e67e22;}
+.disco-card.jump{border-top-color:#c0392b;}
+.disco-card.infinite{border-top-color:#8e44ad;}
+.disco-card.oscillating{border-top-color:#2980b9;}
+.disco-card .dc-title{font-weight:600;font-size:15px;margin-bottom:6px;}
+.disco-card .dc-tag{
+  display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  padding:2px 8px;border-radius:20px;margin-bottom:10px;
+}
+.disco-card.removable .dc-tag{background:#fef3e2;color:#e67e22;}
+.disco-card.jump .dc-tag{background:#fdecea;color:#c0392b;}
+.disco-card.infinite .dc-tag{background:#f5eef8;color:#8e44ad;}
+.disco-card.oscillating .dc-tag{background:#eaf3fb;color:#2980b9;}
+.disco-card p{font-size:13px;line-height:1.55;margin:0;}
+
+/* ── VISUALIZER ── */
+.viz-wrap{
+  background:var(--card);border:1px solid var(--rule);border-radius:12px;
+  overflow:hidden;box-shadow:0 4px 20px var(--shadow);
+  margin:24px 0;
+}
+.viz-tabs{
+  display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;
+}
+.viz-tab{
+  padding:12px 20px;font-size:13px;font-weight:500;cursor:pointer;
+  border:none;background:none;border-bottom:3px solid transparent;
+  white-space:nowrap;color:var(--ink3);transition:.15s;font-family:var(--body);
+}
+.viz-tab.active{
+  color:var(--ink);border-bottom-color:var(--accent);
+  background:rgba(192,57,43,.04);
+}
+.viz-body{padding:20px 24px 24px;}
+.viz-desc{
+  font-size:14px;color:var(--ink2);margin-bottom:16px;line-height:1.55;
+}
+.canvas-row{
+  display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;
+}
+#mainCanvas{
+  border-radius:8px;background:#0d1117;
+  cursor:crosshair;flex-shrink:0;
+  max-width:100%;
+}
+.viz-side{flex:1;min-width:200px;}
+.limit-display{
+  background:var(--card2);border-radius:8px;padding:16px;
+  border:1px solid var(--rule);margin-bottom:12px;
+}
+.limit-display .ld-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:8px;
+}
+.limit-val{
+  font-family:var(--mono);font-size:18px;font-weight:700;
+  margin-bottom:2px;
+}
+.limit-sub{font-size:12px;color:var(--ink3);}
+.verdict{
+  border-radius:8px;padding:12px 16px;
+  font-size:13px;font-weight:500;
+  display:flex;align-items:center;gap:8px;
+}
+.verdict.yes{background:#e8f8f0;color:#1a7a46;border:1px solid #a3e4be;}
+.verdict.no{background:#fdecea;color:#a93226;border:1px solid #f5b7b1;}
+.trace-info{
+  font-family:var(--mono);font-size:12px;color:var(--ink3);
+  text-align:center;margin-top:8px;min-height:18px;
+}
+
+/* ── WORKED EXAMPLES ── */
+.example-block{
+  background:var(--card);border:1px solid var(--rule);border-radius:10px;
+  margin:24px 0;overflow:hidden;
+  box-shadow:0 2px 10px var(--shadow);
+}
+.example-header{
+  background:var(--ink);color:#fff;
+  padding:14px 20px;display:flex;align-items:center;gap:12px;
+}
+.example-num{
+  background:var(--accent);color:#fff;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  padding:3px 8px;border-radius:4px;letter-spacing:.05em;
+}
+.example-header span{font-size:14px;font-weight:500;}
+.steps-list{padding:0;list-style:none;}
+.step{
+  display:flex;gap:16px;padding:16px 20px;
+  border-bottom:1px solid var(--rule);
+}
+.step:last-child{border-bottom:none;}
+.step-num{
+  width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;
+}
+.step-content{flex:1;}
+.step-label{font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;font-family:var(--mono);}
+.step-text{font-size:14px;color:var(--ink2);line-height:1.6;}
+.step-math{margin-top:8px;padding:10px 14px;background:var(--card2);border-radius:6px;overflow-x:auto;}
+.step-conclusion{
+  margin:16px 20px;
+  padding:12px 16px;
+  border-radius:8px;
+  font-size:14px;font-weight:500;
+}
+.step-conclusion.continuous{background:#e8f8f0;color:#1a7a46;border:1px solid #a3e4be;}
+.step-conclusion.discontinuous{background:#fdecea;color:#a93226;border:1px solid #f5b7b1;}
+
+/* ── PRACTICE ── */
+.quiz-block{
+  background:var(--card);border:1px solid var(--rule);border-radius:10px;
+  margin:20px 0;overflow:hidden;
+  box-shadow:0 2px 8px var(--shadow);
+}
+.quiz-header{
+  padding:14px 20px;background:var(--card2);border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:12px;
+}
+.q-num{
+  background:var(--ink);color:#fff;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  padding:3px 8px;border-radius:4px;min-width:32px;text-align:center;
+}
+.q-text{font-size:15px;font-weight:500;flex:1;}
+.quiz-body{padding:16px 20px;}
+.answer-input-wrap{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;
+}
+.answer-input{
+  font-family:var(--mono);font-size:14px;
+  border:2px solid var(--rule);border-radius:6px;
+  padding:8px 14px;background:var(--bg);
+  outline:none;transition:.15s;width:180px;
+}
+.answer-input:focus{border-color:var(--ink);}
+.answer-input.correct{border-color:#27ae60;background:#e8f8f0;}
+.answer-input.wrong{border-color:#c0392b;background:#fdecea;}
+.check-btn{
+  background:var(--ink);color:#fff;
+  border:none;border-radius:6px;padding:9px 18px;
+  font-family:var(--body);font-size:13px;font-weight:600;
+  cursor:pointer;transition:.15s;
+}
+.check-btn:hover{background:#333;}
+.reveal-btn{
+  background:none;border:1.5px solid var(--rule);border-radius:6px;
+  padding:9px 18px;font-family:var(--body);font-size:13px;
+  color:var(--ink3);cursor:pointer;transition:.15s;
+}
+.reveal-btn:hover{border-color:var(--ink);color:var(--ink);}
+.feedback{
+  font-size:13px;font-weight:500;
+  padding:10px 14px;border-radius:6px;margin-bottom:10px;display:none;
+}
+.feedback.correct{background:#e8f8f0;color:#1a7a46;border:1px solid #a3e4be;display:block;}
+.feedback.wrong{background:#fdecea;color:#a93226;border:1px solid #f5b7b1;display:block;}
+.solution{
+  display:none;
+  background:var(--card2);border-radius:8px;padding:14px 16px;
+  border:1px solid var(--rule);margin-top:10px;font-size:14px;
+  line-height:1.65;color:var(--ink2);
+}
+.solution.visible{display:block;}
+.solution-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink3);margin-bottom:8px;font-weight:700;
+}
+
+/* multiple choice */
+.mc-opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.mc-opt{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:6px;
+  border:1.5px solid var(--rule);cursor:pointer;
+  transition:.15s;font-size:14px;background:var(--bg);
+}
+.mc-opt:hover{border-color:var(--ink);background:var(--card);}
+.mc-opt.selected{border-color:var(--ink);background:var(--card);}
+.mc-opt.correct{border-color:#27ae60;background:#e8f8f0;color:#1a7a46;}
+.mc-opt.wrong{border-color:#c0392b;background:#fdecea;color:#a93226;}
+.mc-opt input{accent-color:var(--ink);}
+
+/* score bar */
+.score-wrap{
+  position:sticky;bottom:0;
+  background:var(--ink);
+  border-top:3px solid var(--accent);
+  padding:12px 24px;
+  display:flex;align-items:center;gap:16px;
+  z-index:50;
+}
+.score-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.score-val{font-family:var(--mono);font-size:22px;font-weight:700;color:#fff;}
+.score-bar-outer{flex:1;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;}
+.score-bar-inner{height:100%;background:var(--accent);transition:.4s;border-radius:3px;}
+.score-msg{font-size:13px;color:rgba(255,255,255,.6);}
+
+/* misc */
+.note{
+  background:var(--card2);border-left:3px solid var(--accent3);
+  border-radius:0 6px 6px 0;padding:12px 16px;
+  font-size:13px;color:var(--ink2);margin:14px 0;
+}
+.note strong{color:var(--ink);}
+.katex-display{overflow-x:auto;padding:4px 0;}
+hr.divider{border:none;border-top:1px solid var(--rule);margin:40px 0;}
+
+@media(max-width:600px){
+  .canvas-row{flex-direction:column;}
+  #mainCanvas{width:100% !important;height:260px !important;}
+  .disco-grid{grid-template-columns:1fr;}
+  nav a{font-size:10px;padding:12px 12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#concept" class="active">Concept</a>
+  <a href="#visualizer">Visualizer</a>
+  <a href="#examples">Examples</a>
+  <a href="#practice">Practice</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">AP Calculus AB — Final Project</div>
+  <h1>Continuity &amp;<br><em>Types of Discontinuity</em></h1>
+  <div class="hero-obj">
+    <strong>Learning Objective:</strong> After using this app, you should be able to
+    state the three conditions for continuity, identify whether a function is continuous
+    at a point, and classify any discontinuity as removable, jump, infinite, or oscillating.
+  </div>
+  <div class="hero-meta">Created by [Your Name] &nbsp;·&nbsp; AP Calculus AB</div>
+</div>
+
+<!-- ══════════════ SECTION 1: CONCEPT ══════════════ -->
+<section class="section" id="concept">
+<div class="container">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">What Is Continuity?</div>
+
+  <p>
+    Informally, a function is continuous if you can draw its graph without lifting your
+    pencil. Formally, continuity at a single point requires three conditions to hold
+    simultaneously.
+  </p>
+
+  <div class="def-box">
+    <div class="def-label">Definition — Continuity at a Point</div>
+    <p>
+      A function $f$ is <strong>continuous at $x = c$</strong> if and only if all three
+      conditions below are satisfied:
+    </p>
+  </div>
+
+  <div class="condition-list">
+    <div class="condition-item">
+      <div class="condition-num">1</div>
+      <div class="condition-text">
+        $f(c)$ is <strong>defined</strong>. The function has an actual output value at $x = c$.
+      </div>
+    </div>
+    <div class="condition-item">
+      <div class="condition-num">2</div>
+      <div class="condition-text">
+        $\displaystyle\lim_{x \to c} f(x)$ <strong>exists</strong>. The two one-sided limits agree:
+        $\displaystyle\lim_{x \to c^-} f(x) = \lim_{x \to c^+} f(x)$.
+      </div>
+    </div>
+    <div class="condition-item">
+      <div class="condition-num">3</div>
+      <div class="condition-text">
+        The limit <strong>equals</strong> the function value:
+        $\displaystyle\lim_{x \to c} f(x) = f(c)$.
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>All three conditions must hold.</strong> A function can fail condition 1
+    (undefined), pass condition 1 but fail condition 2 (limit DNE), or pass both but
+    fail condition 3 (limit ≠ value). Each failure produces a different type of discontinuity.
+  </div>
+
+  <p>
+    A function is <strong>continuous on an interval</strong> if it is continuous at every
+    point in that interval. Polynomials, $\sin x$, $\cos x$, $e^x$, and $\ln x$ (on its
+    domain) are all continuous everywhere on their domains.
+  </p>
+
+  <hr class="divider"/>
+  <div class="section-label">The Four Types</div>
+  <h2 style="font-family:var(--serif);font-size:22px;margin-bottom:20px;">Types of Discontinuity</h2>
+
+  <div class="disco-grid">
+    <div class="disco-card removable">
+      <div class="dc-tag">Removable</div>
+      <div class="dc-title">Removable Discontinuity</div>
+      <p>
+        The two-sided limit <em>exists</em>, but either $f(c)$ is undefined or
+        $f(c) \neq \lim_{x\to c}f(x)$. The graph has a single <strong>hole</strong>.
+        It can be "fixed" by redefining $f(c)$.
+      </p>
+      <div style="margin-top:10px;font-size:13px;font-family:var(--mono);color:var(--ink3);">
+        Example: $f(x)=\dfrac{x^2-1}{x-1}$ at $x=1$
+      </div>
+    </div>
+    <div class="disco-card jump">
+      <div class="dc-tag">Jump</div>
+      <div class="dc-title">Jump Discontinuity</div>
+      <p>
+        Both one-sided limits exist but are <em>unequal</em>:
+        $\lim_{x\to c^-}f(x) \neq \lim_{x\to c^+}f(x)$.
+        The graph literally <strong>jumps</strong> to a different height.
+      </p>
+      <div style="margin-top:10px;font-size:13px;font-family:var(--mono);color:var(--ink3);">
+        Example: $f(x)=\begin{cases}-1 & x&lt;0 \\ 1 & x\geq 0\end{cases}$
+      </div>
+    </div>
+    <div class="disco-card infinite">
+      <div class="dc-tag">Infinite</div>
+      <div class="dc-title">Infinite Discontinuity</div>
+      <p>
+        At least one one-sided limit is $\pm\infty$.
+        The graph has a <strong>vertical asymptote</strong> at $x=c$.
+      </p>
+      <div style="margin-top:10px;font-size:13px;font-family:var(--mono);color:var(--ink3);">
+        Example: $f(x)=\dfrac{1}{x}$ at $x=0$
+      </div>
+    </div>
+    <div class="disco-card oscillating">
+      <div class="dc-tag">Oscillating</div>
+      <div class="dc-title">Oscillating Discontinuity</div>
+      <p>
+        The function oscillates between values with increasing frequency near $x=c$,
+        so no limit exists at all.
+      </p>
+      <div style="margin-top:10px;font-size:13px;font-family:var(--mono);color:var(--ink3);">
+        Example: $f(x)=\sin\!\left(\dfrac{1}{x}\right)$ at $x=0$
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- ══════════════ SECTION 2: VISUALIZER ══════════════ -->
+<section class="section" id="visualizer" style="padding-top:16px;">
+<div class="container">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Interactive Visualizer</div>
+  <p>Select a function type, then hover over the graph to trace values and watch the limit analysis update in real time.</p>
+
+  <div class="viz-wrap">
+    <div class="viz-tabs" id="vizTabs">
+      <button class="viz-tab active" data-fn="continuous">Continuous</button>
+      <button class="viz-tab" data-fn="removable">Removable</button>
+      <button class="viz-tab" data-fn="jump">Jump</button>
+      <button class="viz-tab" data-fn="infinite">Infinite</button>
+      <button class="viz-tab" data-fn="oscillating">Oscillating</button>
+    </div>
+    <div class="viz-body">
+      <div class="viz-desc" id="vizDesc"></div>
+      <div class="canvas-row">
+        <canvas id="mainCanvas" width="480" height="300"></canvas>
+        <div class="viz-side">
+          <div class="limit-display">
+            <div class="ld-label">Left-hand limit</div>
+            <div class="limit-val" id="lhl">—</div>
+            <div class="limit-sub">$\lim_{x\to c^-} f(x)$</div>
+          </div>
+          <div class="limit-display">
+            <div class="ld-label">Right-hand limit</div>
+            <div class="limit-val" id="rhl">—</div>
+            <div class="limit-sub">$\lim_{x\to c^+} f(x)$</div>
+          </div>
+          <div class="limit-display">
+            <div class="ld-label">f(c)</div>
+            <div class="limit-val" id="fval">—</div>
+            <div class="limit-sub">Function value at $c$</div>
+          </div>
+          <div class="verdict" id="verdict">Select a function</div>
+        </div>
+      </div>
+      <div class="trace-info" id="traceInfo">Hover over the graph to trace values</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════ SECTION 3: EXAMPLES ══════════════ -->
+<section class="section" id="examples" style="padding-top:16px;">
+<div class="container">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Worked Examples</div>
+  <p>Each example applies all three continuity conditions step by step.</p>
+
+  <!-- EXAMPLE 1 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">EXAMPLE 1</span>
+      <span>Removable Discontinuity — Is $f$ continuous at $x = 2$?</span>
+    </div>
+    <ul class="steps-list">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-label">State the function</div>
+          <div class="step-text">We are given:</div>
+          <div class="step-math">$$f(x) = \frac{x^2 - 4}{x - 2}$$</div>
+          <div class="step-text" style="margin-top:8px;">and we test continuity at $c = 2$.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-label">Condition 1 — Is f(2) defined?</div>
+          <div class="step-text">Substitute $x = 2$ directly:</div>
+          <div class="step-math">$$f(2) = \frac{(2)^2 - 4}{2 - 2} = \frac{0}{0}$$</div>
+          <div class="step-text" style="margin-top:6px;">This is the indeterminate form $\tfrac{0}{0}$. Therefore $f(2)$ is <strong>undefined</strong>. Condition 1 <strong>fails</strong>.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-label">Condition 2 — Does the limit exist?</div>
+          <div class="step-text">Factor the numerator and cancel (valid for $x \neq 2$):</div>
+          <div class="step-math">$$\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = \lim_{x \to 2} \frac{(x-2)(x+2)}{x-2} = \lim_{x \to 2}(x + 2) = 4$$</div>
+          <div class="step-text" style="margin-top:6px;">The two-sided limit exists and equals $4$.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-label">Conclusion</div>
+          <div class="step-text">Because $f(2)$ is undefined, Condition 1 fails. The limit exists (equal to 4), but there is no function value to compare it to. This is a <strong>removable discontinuity</strong> at $x = 2$ — the graph has a hole at the point $(2, 4)$. It could be removed by defining $f(2) = 4$.</div>
+        </div>
+      </li>
+    </ul>
+    <div class="step-conclusion discontinuous">✗ Not continuous at $x = 2$ — Removable Discontinuity (hole at $(2,\, 4)$)</div>
+  </div>
+
+  <!-- EXAMPLE 2 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">EXAMPLE 2</span>
+      <span>Jump Discontinuity — Is $f$ continuous at $x = 1$?</span>
+    </div>
+    <ul class="steps-list">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-label">State the function</div>
+          <div class="step-text">We are given the piecewise function:</div>
+          <div class="step-math">$$f(x) = \begin{cases} 2x + 1 & x < 1 \\ 5 & x = 1 \\ x^2 + 3 & x > 1 \end{cases}$$</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-label">Condition 1 — Is f(1) defined?</div>
+          <div class="step-text">The middle piece gives us $f(1) = 5$. Condition 1 <strong>passes</strong>.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-label">Condition 2 — Does the two-sided limit exist?</div>
+          <div class="step-text">Compute the one-sided limits separately:</div>
+          <div class="step-math">$$\lim_{x \to 1^-} f(x) = \lim_{x \to 1^-}(2x + 1) = 2(1) + 1 = 3$$</div>
+          <div class="step-math">$$\lim_{x \to 1^+} f(x) = \lim_{x \to 1^+}(x^2 + 3) = (1)^2 + 3 = 4$$</div>
+          <div class="step-text" style="margin-top:6px;">Since $3 \neq 4$, the two-sided limit <strong>does not exist</strong>. Condition 2 <strong>fails</strong>.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-label">Conclusion</div>
+          <div class="step-text">The one-sided limits are both finite but unequal ($3 \neq 4$), so the two-sided limit DNE. This is a <strong>jump discontinuity</strong> at $x = 1$. Note that $f(1) = 5$ does not equal either one-sided limit, but that is irrelevant — the discontinuity type is determined by the behavior of the limits, not the function value.</div>
+        </div>
+      </li>
+    </ul>
+    <div class="step-conclusion discontinuous">✗ Not continuous at $x = 1$ — Jump Discontinuity (left limit $= 3$, right limit $= 4$)</div>
+  </div>
+
+  <!-- EXAMPLE 3 -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-num">EXAMPLE 3</span>
+      <span>Continuous — Verify $g(x) = x^2 + 3x$ is continuous at $x = -1$</span>
+    </div>
+    <ul class="steps-list">
+      <li class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-label">Condition 1 — Is g(−1) defined?</div>
+          <div class="step-text">Polynomials are defined everywhere:</div>
+          <div class="step-math">$$g(-1) = (-1)^2 + 3(-1) = 1 - 3 = -2$$</div>
+          <div class="step-text" style="margin-top:6px;">$g(-1) = -2$. Condition 1 <strong>passes</strong>.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-label">Condition 2 — Does the limit exist?</div>
+          <div class="step-text">Since $g$ is a polynomial, we evaluate the limit by direct substitution:</div>
+          <div class="step-math">$$\lim_{x \to -1} (x^2 + 3x) = (-1)^2 + 3(-1) = -2$$</div>
+          <div class="step-text" style="margin-top:6px;">The limit exists and equals $-2$. Condition 2 <strong>passes</strong>.</div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-label">Condition 3 — Does limit = f(c)?</div>
+          <div class="step-math">$$\lim_{x \to -1} g(x) = -2 = g(-1)$$</div>
+          <div class="step-text" style="margin-top:6px;">Condition 3 <strong>passes</strong>.</div>
+        </div>
+      </li>
+    </ul>
+    <div class="step-conclusion continuous">✓ Continuous at $x = -1$ — All three conditions satisfied</div>
+  </div>
+
+</div>
+</section>
+
+<!-- ══════════════ SECTION 4: PRACTICE ══════════════ -->
+<section class="section" id="practice" style="padding-top:16px;padding-bottom:120px;">
+<div class="container">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">Practice Problems</div>
+  <p>Answer each question, then click <strong>Check</strong>. If you're stuck, click <strong>Show Solution</strong>.</p>
+
+  <!-- Q1 -->
+  <div class="quiz-block" id="q1">
+    <div class="quiz-header">
+      <span class="q-num">Q1</span>
+      <span class="q-text">Which condition does $f(x) = \dfrac{x^2 - 9}{x - 3}$ fail at $x = 3$?</span>
+    </div>
+    <div class="quiz-body">
+      <div class="mc-opts" data-q="q1" data-answer="A">
+        <label class="mc-opt"><input type="radio" name="q1" value="A"> Condition 1 only ($f(3)$ is undefined)</label>
+        <label class="mc-opt"><input type="radio" name="q1" value="B"> Condition 2 only (limit DNE)</label>
+        <label class="mc-opt"><input type="radio" name="q1" value="C"> Condition 3 only (limit ≠ f(c))</label>
+        <label class="mc-opt"><input type="radio" name="q1" value="D"> All three conditions fail</label>
+      </div>
+      <div class="answer-input-wrap">
+        <button class="check-btn" onclick="checkMC('q1')">Check</button>
+        <button class="reveal-btn" onclick="revealSolution('q1')">Show Solution</button>
+      </div>
+      <div class="feedback" id="q1-fb"></div>
+      <div class="solution" id="q1-sol">
+        <div class="solution-label">Solution</div>
+        <p>Substituting $x=3$: $f(3) = \frac{9-9}{3-3} = \frac{0}{0}$, which is undefined. So <strong>Condition 1 fails</strong>.</p>
+        <p>However, factoring: $\lim_{x\to 3}\frac{(x-3)(x+3)}{x-3} = \lim_{x\to 3}(x+3) = 6$, so the limit <em>does</em> exist. This is a <strong>removable discontinuity</strong> (a hole at $(3,6)$). Only Condition 1 fails.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-block" id="q2">
+    <div class="quiz-header">
+      <span class="q-num">Q2</span>
+      <span class="q-text">
+        Let $\displaystyle f(x) = \begin{cases} 3x - 1 & x \leq 2 \\ x^2 + 1 & x > 2 \end{cases}$. 
+        What value must $k = f(2)$ equal for $f$ to be continuous at $x = 2$?
+      </span>
+    </div>
+    <div class="quiz-body">
+      <div class="answer-input-wrap">
+        <input type="text" class="answer-input" id="q2-in" placeholder="Enter a number" />
+        <button class="check-btn" onclick="checkText('q2','5')">Check</button>
+        <button class="reveal-btn" onclick="revealSolution('q2')">Show Solution</button>
+      </div>
+      <div class="feedback" id="q2-fb"></div>
+      <div class="solution" id="q2-sol">
+        <div class="solution-label">Solution</div>
+        <p>For continuity, all three conditions must hold. Condition 3 requires $\lim_{x\to 2}f(x) = f(2)$.</p>
+        <p>Left-hand limit: $\lim_{x\to 2^-}(3x-1) = 3(2)-1 = 5$</p>
+        <p>Right-hand limit: $\lim_{x\to 2^+}(x^2+1) = 4+1 = 5$</p>
+        <p>Since both one-sided limits equal $5$, the two-sided limit is $5$. For Condition 3: $f(2)$ must equal $\mathbf{5}$. (Note: the left piece already gives $f(2) = 5$ since it uses $x \leq 2$, confirming the function is continuous as written.)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-block" id="q3">
+    <div class="quiz-header">
+      <span class="q-num">Q3</span>
+      <span class="q-text">Classify the discontinuity of $f(x) = \dfrac{1}{(x-2)^2}$ at $x = 2$.</span>
+    </div>
+    <div class="quiz-body">
+      <div class="mc-opts" data-q="q3" data-answer="C">
+        <label class="mc-opt"><input type="radio" name="q3" value="A"> Removable (hole)</label>
+        <label class="mc-opt"><input type="radio" name="q3" value="B"> Jump</label>
+        <label class="mc-opt"><input type="radio" name="q3" value="C"> Infinite (vertical asymptote)</label>
+        <label class="mc-opt"><input type="radio" name="q3" value="D"> Oscillating</label>
+      </div>
+      <div class="answer-input-wrap">
+        <button class="check-btn" onclick="checkMC('q3')">Check</button>
+        <button class="reveal-btn" onclick="revealSolution('q3')">Show Solution</button>
+      </div>
+      <div class="feedback" id="q3-fb"></div>
+      <div class="solution" id="q3-sol">
+        <div class="solution-label">Solution</div>
+        <p>$f(2) = \frac{1}{0}$ is undefined (Condition 1 fails). As $x \to 2$ from either side, $(x-2)^2 \to 0^+$, so $\frac{1}{(x-2)^2} \to +\infty$.</p>
+        <p>Both one-sided limits are $+\infty$, so the limit does not exist (it's infinite). This is an <strong>infinite discontinuity</strong> with a vertical asymptote at $x = 2$.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-block" id="q4">
+    <div class="quiz-header">
+      <span class="q-num">Q4</span>
+      <span class="q-text">
+        True or False: A function can have $\lim_{x\to c} f(x)$ exist AND $f(c)$ defined, 
+        yet still be discontinuous at $x = c$.
+      </span>
+    </div>
+    <div class="quiz-body">
+      <div class="mc-opts" data-q="q4" data-answer="A">
+        <label class="mc-opt"><input type="radio" name="q4" value="A"> True</label>
+        <label class="mc-opt"><input type="radio" name="q4" value="B"> False</label>
+      </div>
+      <div class="answer-input-wrap">
+        <button class="check-btn" onclick="checkMC('q4')">Check</button>
+        <button class="reveal-btn" onclick="revealSolution('q4')">Show Solution</button>
+      </div>
+      <div class="feedback" id="q4-fb"></div>
+      <div class="solution" id="q4-sol">
+        <div class="solution-label">Solution</div>
+        <p><strong>True.</strong> This is the case where Conditions 1 and 2 pass but Condition 3 fails — the limit and function value both exist but are not equal to each other.</p>
+        <p>Example: $f(x) = \begin{cases} x+1 & x \neq 2 \\ 7 & x = 2 \end{cases}$. Here $\lim_{x\to 2}f(x) = 3$ and $f(2) = 7$, so $3 \neq 7$. This is a removable discontinuity.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-block" id="q5">
+    <div class="quiz-header">
+      <span class="q-num">Q5</span>
+      <span class="q-text">
+        For $f(x) = \begin{cases} x^2 + k & x \leq 1 \\ 3x - 1 & x > 1 \end{cases}$, 
+        find the value of $k$ that makes $f$ continuous at $x = 1$.
+      </span>
+    </div>
+    <div class="quiz-body">
+      <div class="answer-input-wrap">
+        <input type="text" class="answer-input" id="q5-in" placeholder="k = ?" />
+        <button class="check-btn" onclick="checkText('q5','1')">Check</button>
+        <button class="reveal-btn" onclick="revealSolution('q5')">Show Solution</button>
+      </div>
+      <div class="feedback" id="q5-fb"></div>
+      <div class="solution" id="q5-sol">
+        <div class="solution-label">Solution</div>
+        <p>Set the one-sided limits equal for the two-sided limit to exist:</p>
+        <p>Left-hand limit: $\lim_{x\to 1^-}(x^2+k) = 1 + k$</p>
+        <p>Right-hand limit: $\lim_{x\to 1^+}(3x-1) = 3(1)-1 = 2$</p>
+        <p>For continuity, we need $1 + k = 2$, so $k = \mathbf{1}$.</p>
+        <p>Check Condition 3: $f(1) = (1)^2 + 1 = 2 = \lim_{x\to 1}f(x)$. ✓ All three conditions hold.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="quiz-block" id="q6">
+    <div class="quiz-header">
+      <span class="q-num">Q6</span>
+      <span class="q-text">What type of discontinuity does $f(x) = \sin\!\left(\dfrac{1}{x}\right)$ have at $x = 0$?</span>
+    </div>
+    <div class="quiz-body">
+      <div class="mc-opts" data-q="q6" data-answer="D">
+        <label class="mc-opt"><input type="radio" name="q6" value="A"> Removable</label>
+        <label class="mc-opt"><input type="radio" name="q6" value="B"> Jump</label>
+        <label class="mc-opt"><input type="radio" name="q6" value="C"> Infinite</label>
+        <label class="mc-opt"><input type="radio" name="q6" value="D"> Oscillating</label>
+      </div>
+      <div class="answer-input-wrap">
+        <button class="check-btn" onclick="checkMC('q6')">Check</button>
+        <button class="reveal-btn" onclick="revealSolution('q6')">Show Solution</button>
+      </div>
+      <div class="feedback" id="q6-fb"></div>
+      <div class="solution" id="q6-sol">
+        <div class="solution-label">Solution</div>
+        <p>As $x \to 0$, $\frac{1}{x} \to \pm\infty$. The sine function then oscillates between $-1$ and $1$ with increasing frequency — it never settles on a single value.</p>
+        <p>Therefore $\lim_{x\to 0}\sin\!\left(\frac{1}{x}\right)$ <strong>does not exist</strong> (not because it's infinite, but because it oscillates). This is an <strong>oscillating discontinuity</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- SCORE BAR -->
+<div class="score-wrap">
+  <div>
+    <div class="score-label">Score</div>
+    <div class="score-val"><span id="scoreNum">0</span> / <span id="scoreTotal">6</span></div>
+  </div>
+  <div class="score-bar-outer"><div class="score-bar-inner" id="scoreBar" style="width:0%"></div></div>
+  <div class="score-msg" id="scoreMsg">Answer questions to track your progress</div>
+</div>
+
+<!-- ══════════════ JS ══════════════ -->
+<script>
+// ── VISUALIZER ──────────────────────────────────────────────────────────────
+const W=480,H=300,XMN=-4,XMX=4,YMN=-3,YMX=3;
+
+const FNS={
+  continuous:{
+    label:"f(x) = x² − 1",
+    desc:"This polynomial is continuous everywhere. At any point $c$, $f(c)$ is defined, the limit exists, and the limit equals $f(c)$.",
+    color:"#27ae60",c:0,
+    fn:x=>x*x-1,
+    pts:[],
+    lhl:"1",rhl:"1",fv:"1",cont:true
+  },
+  removable:{
+    label:"f(x) = (x²−1)/(x−1), hole at x=1",
+    desc:"The limit as $x\\to 1$ exists (equals 2) because $(x^2-1)/(x-1)=(x+1)$ for $x\\neq 1$. But $f(1)$ is undefined — this is a <strong>removable discontinuity</strong> (hole at $(1,2)$).",
+    color:"#e67e22",c:1,
+    fn:x=>Math.abs(x-1)<1e-3?null:(x*x-1)/(x-1),
+    pts:[{x:1,y:2,filled:false}],
+    lhl:"2",rhl:"2",fv:"undefined",cont:false,type:"Removable"
+  },
+  jump:{
+    label:"f(x) = −1.5 (x<0), 1.5 (x≥0)",
+    desc:"The left-hand limit ($-1.5$) and right-hand limit ($1.5$) both exist but are unequal. No two-sided limit exists — this is a <strong>jump discontinuity</strong>.",
+    color:"#c0392b",c:0,
+    fn:x=>x<0?-1.5:1.5,
+    pts:[{x:0,y:-1.5,filled:true},{x:0,y:1.5,filled:false}],
+    lhl:"−1.5",rhl:"1.5",fv:"1.5",cont:false,type:"Jump"
+  },
+  infinite:{
+    label:"f(x) = 1/x",
+    desc:"As $x\\to 0$ from either side, $|f(x)|\\to\\infty$. At least one one-sided limit is infinite — this is an <strong>infinite discontinuity</strong> (vertical asymptote at $x=0$).",
+    color:"#8e44ad",c:0,
+    fn:x=>Math.abs(x)<0.05?null:1/x,
+    pts:[],
+    lhl:"−∞",rhl:"+∞",fv:"undefined",cont:false,type:"Infinite"
+  },
+  oscillating:{
+    label:"f(x) = sin(1/x)",
+    desc:"Near $x=0$, $\\frac{1}{x}\\to\\pm\\infty$ and $\\sin$ oscillates without settling. The limit does not exist — this is an <strong>oscillating discontinuity</strong>.",
+    color:"#2980b9",c:0,
+    fn:x=>Math.abs(x)<1e-3?null:Math.sin(1/x),
+    pts:[],
+    lhl:"DNE",rhl:"DNE",fv:"undefined",cont:false,type:"Oscillating"
+  }
+};
+
+let curFn=FNS.continuous;
+let mouseX=null;
+const canvas=document.getElementById("mainCanvas");
+const ctx2=canvas.getContext("2d");
+
+function toC(x,y){
+  return[(x-XMN)/(XMX-XMN)*W, H-(y-YMN)/(YMX-YMN)*H];
+}
+function fromCX(cx){return XMN+(cx/W)*(XMX-XMN);}
+
+function drawViz(){
+  ctx2.clearRect(0,0,W,H);
+  // bg
+  const bg=ctx2.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,"#0d1117");bg.addColorStop(1,"#111820");
+  ctx2.fillStyle=bg;ctx2.fillRect(0,0,W,H);
+  // grid
+  ctx2.strokeStyle="rgba(255,255,255,0.04)";ctx2.lineWidth=1;
+  for(let x=Math.ceil(XMN);x<=XMX;x++){const[cx]=toC(x,0);ctx2.beginPath();ctx2.moveTo(cx,0);ctx2.lineTo(cx,H);ctx2.stroke();}
+  for(let y=Math.ceil(YMN);y<=YMX;y++){const[,cy]=toC(0,y);ctx2.beginPath();ctx2.moveTo(0,cy);ctx2.lineTo(W,cy);ctx2.stroke();}
+  // axes
+  const[ax]=toC(0,0);const[,ay]=toC(0,0);
+  ctx2.strokeStyle="rgba(255,255,255,0.2)";ctx2.lineWidth=1.5;
+  ctx2.beginPath();ctx2.moveTo(ax,0);ctx2.lineTo(ax,H);ctx2.stroke();
+  ctx2.beginPath();ctx2.moveTo(0,ay);ctx2.lineTo(W,ay);ctx2.stroke();
+  // labels
+  ctx2.fillStyle="rgba(255,255,255,0.3)";ctx2.font="11px 'Space Mono',monospace";
+  ctx2.textAlign="center";
+  for(let x=XMN+1;x<XMX;x++){if(x===0)continue;const[cx]=toC(x,0);ctx2.fillText(x,cx,ay+14);}
+  ctx2.textAlign="right";
+  for(let y=YMN+1;y<YMX;y++){if(y===0)continue;const[,cy]=toC(0,y);ctx2.fillText(y,ax-5,cy+4);}
+  // asymptote hint
+  if(curFn===FNS.infinite||curFn===FNS.removable||curFn===FNS.jump){
+    const[acx]=toC(curFn.c,0);
+    ctx2.setLineDash([4,4]);ctx2.strokeStyle="rgba(255,255,255,0.15)";ctx2.lineWidth=1;
+    ctx2.beginPath();ctx2.moveTo(acx,0);ctx2.lineTo(acx,H);ctx2.stroke();ctx2.setLineDash([]);
+  }
+  // curve
+  const steps=curFn===FNS.oscillating?5000:900;
+  const segs=[];let seg=[];
+  for(let i=0;i<=steps;i++){
+    const x=XMN+(i/steps)*(XMX-XMN);
+    const y=curFn.fn(x);
+    if(y===null||Math.abs(y)>15){if(seg.length>1)segs.push(seg);seg=[];}
+    else{
+      const[cx,cy]=toC(x,y);
+      if(cy<-10||cy>H+10){if(seg.length>1)segs.push(seg);seg=[];}
+      else seg.push([cx,cy]);
+    }
+  }
+  if(seg.length>1)segs.push(seg);
+  segs.forEach(s=>{
+    ctx2.beginPath();ctx2.moveTo(s[0][0],s[0][1]);
+    for(let i=1;i<s.length;i++)ctx2.lineTo(s[i][0],s[i][1]);
+    ctx2.strokeStyle=curFn.color;ctx2.lineWidth=2.5;
+    ctx2.shadowColor=curFn.color;ctx2.shadowBlur=7;ctx2.stroke();ctx2.shadowBlur=0;
+  });
+  // pts
+  curFn.pts.forEach(({x,y,filled})=>{
+    const[cx,cy]=toC(x,y);
+    ctx2.beginPath();ctx2.arc(cx,cy,6,0,Math.PI*2);
+    if(filled){ctx2.fillStyle=curFn.color;ctx2.fill();}
+    else{ctx2.strokeStyle=curFn.color;ctx2.lineWidth=2.5;ctx2.fillStyle="#0d1117";ctx2.fill();ctx2.stroke();}
+  });
+  // trace
+  if(mouseX!==null){
+    const y=curFn.fn(mouseX);
+    const[cx]=toC(mouseX,0);
+    ctx2.strokeStyle="rgba(255,255,255,0.18)";ctx2.lineWidth=1;
+    ctx2.setLineDash([3,3]);ctx2.beginPath();ctx2.moveTo(cx,0);ctx2.lineTo(cx,H);ctx2.stroke();ctx2.setLineDash([]);
+    if(y!==null&&Math.abs(y)<=YMX+0.5){
+      const[,cy]=toC(mouseX,y);
+      ctx2.beginPath();ctx2.arc(cx,cy,5,0,Math.PI*2);
+      ctx2.fillStyle=curFn.color;ctx2.shadowColor=curFn.color;ctx2.shadowBlur=12;ctx2.fill();ctx2.shadowBlur=0;
+    }
+    const ti=document.getElementById("traceInfo");
+    ti.style.color=curFn.color;
+    ti.textContent=y!==null?`x = ${mouseX.toFixed(3)}  →  f(x) = ${y.toFixed(4)}`:`x = ${mouseX.toFixed(3)}  →  f(x) undefined`;
+  }
+}
+
+function updateVizUI(){
+  document.getElementById("vizDesc").innerHTML=curFn.desc;
+  document.getElementById("lhl").textContent=curFn.lhl;
+  document.getElementById("rhl").textContent=curFn.rhl;
+  document.getElementById("fval").textContent=curFn.fv;
+  const v=document.getElementById("verdict");
+  if(curFn.cont){
+    v.className="verdict yes";v.textContent="✓ Continuous at x = "+curFn.c;
+  } else {
+    v.className="verdict no";
+    v.textContent="✗ "+curFn.type+" Discontinuity at x = "+curFn.c;
+  }
+  document.getElementById("traceInfo").textContent="Hover over the graph to trace values";
+  document.getElementById("traceInfo").style.color="";
+  if(typeof renderMathInElement==="function"){
+    renderMathInElement(document.getElementById("vizDesc"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}]});
+  }
+  drawViz();
+}
+
+document.getElementById("vizTabs").querySelectorAll(".viz-tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".viz-tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    curFn=FNS[btn.dataset.fn];
+    mouseX=null;
+    updateVizUI();
+  });
+});
+
+canvas.addEventListener("mousemove",e=>{
+  const r=canvas.getBoundingClientRect();
+  mouseX=fromCX((e.clientX-r.left)*(W/r.width));
+  drawViz();
+});
+canvas.addEventListener("mouseleave",()=>{
+  mouseX=null;
+  document.getElementById("traceInfo").textContent="Hover over the graph to trace values";
+  document.getElementById("traceInfo").style.color="";
+  drawViz();
+});
+
+updateVizUI();
+
+// ── QUIZ ────────────────────────────────────────────────────────────────────
+let correct=0;const total=6;
+const answered={};
+
+function updateScore(){
+  document.getElementById("scoreNum").textContent=correct;
+  document.getElementById("scoreBar").style.width=(correct/total*100)+"%";
+  const msgs=["Answer questions to track your progress","Keep going!","Halfway there!","Almost there!","Great job!","Perfect score! 🎉"];
+  document.getElementById("scoreMsg").textContent=msgs[Math.min(correct,msgs.length-1)];
+}
+
+function checkMC(qid){
+  if(answered[qid])return;
+  const wrap=document.querySelector(`.mc-opts[data-q="${qid}"]`);
+  const ans=wrap.dataset.answer;
+  const sel=wrap.querySelector("input:checked");
+  const fb=document.getElementById(qid+"-fb");
+  if(!sel){fb.className="feedback wrong";fb.style.display="block";fb.textContent="Please select an answer first.";return;}
+  answered[qid]=true;
+  wrap.querySelectorAll(".mc-opt").forEach(opt=>{
+    const v=opt.querySelector("input").value;
+    if(v===ans)opt.classList.add("correct");
+    else if(v===sel.value&&v!==ans)opt.classList.add("wrong");
+    opt.querySelector("input").disabled=true;
+  });
+  if(sel.value===ans){
+    fb.className="feedback correct";fb.style.display="block";fb.textContent="✓ Correct!";
+    correct++;updateScore();
+  } else {
+    fb.className="feedback wrong";fb.style.display="block";fb.textContent="✗ Not quite. Check the solution for a full explanation.";
+  }
+}
+
+function checkText(qid,answer){
+  if(answered[qid])return;
+  const inp=document.getElementById(qid+"-in");
+  const fb=document.getElementById(qid+"-fb");
+  const val=inp.value.trim().replace(/\s/g,"");
+  if(!val){fb.className="feedback wrong";fb.style.display="block";fb.textContent="Please enter an answer.";return;}
+  answered[qid]=true;
+  inp.disabled=true;
+  if(val===answer||val==="+"+answer){
+    inp.classList.add("correct");
+    fb.className="feedback correct";fb.style.display="block";fb.textContent="✓ Correct!";
+    correct++;updateScore();
+  } else {
+    inp.classList.add("wrong");
+    fb.className="feedback wrong";fb.style.display="block";fb.textContent=`✗ The answer is ${answer}. See the solution below.`;
+  }
+}
+
+function revealSolution(qid){
+  const sol=document.getElementById(qid+"-sol");
+  sol.classList.add("visible");
+  if(typeof renderMathInElement==="function"){
+    renderMathInElement(sol,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}]});
+  }
+}
+
+// nav active state
+const secs=document.querySelectorAll("section");
+const navLinks=document.querySelectorAll("nav a");
+window.addEventListener("scroll",()=>{
+  let cur="";
+  secs.forEach(s=>{if(s.getBoundingClientRect().top<=80)cur=s.id;});
+  navLinks.forEach(a=>{a.classList.toggle("active",a.getAttribute("href")==="#"+cur);});
+},{passive:true});
+</script>
+</body>
+</html>
